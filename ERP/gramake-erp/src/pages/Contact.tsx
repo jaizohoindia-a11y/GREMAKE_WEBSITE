@@ -7,6 +7,7 @@ import { FieldWrap, TextInput, TextArea, Select } from "../components/FormField"
 import { InstagramIcon, LinkedinIcon } from "../components/BrandIcons";
 import { site } from "../lib/siteConfig";
 import { submitGeneralEnquiry } from "../utils/api";
+import { verticals } from "../lib/pricing";
 
 const companySizes = ["1-10", "11-50", "51-200", "201-500", "500+"];
 
@@ -24,6 +25,7 @@ const rowVariants: Variants = {
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [selectedVerticalId, setSelectedVerticalId] = useState<string>("construction");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -39,7 +41,7 @@ export default function Contact() {
         email: String(fd.get("email") ?? ""),
         phone: String(fd.get("phone") ?? ""),
         subject: "General Enquiry",
-        vertical: "construction",
+        vertical: selectedVerticalId,
         message: String(fd.get("message") ?? ""),
         honeypot: "",
       });
@@ -137,6 +139,22 @@ export default function Contact() {
               </FieldWrap>
               <FieldWrap label="Company Name" name="company" required>
                 <TextInput id="company" name="company" required />
+              </FieldWrap>
+            </motion.div>
+            <motion.div variants={rowVariants}>
+              <FieldWrap label="ERP Vertical" name="vertical">
+                <Select
+                  id="vertical"
+                  name="vertical"
+                  value={selectedVerticalId}
+                  onChange={(e) => setSelectedVerticalId(e.target.value)}
+                >
+                  {verticals.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.name}
+                    </option>
+                  ))}
+                </Select>
               </FieldWrap>
             </motion.div>
             <motion.div variants={rowVariants} className="grid gap-5 sm:grid-cols-2">

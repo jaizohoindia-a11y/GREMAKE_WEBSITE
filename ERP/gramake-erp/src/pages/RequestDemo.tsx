@@ -5,6 +5,7 @@ import RevealText from "../components/RevealText";
 import MagneticButton from "../components/MagneticButton";
 import { FieldWrap, TextInput, TextArea, Select } from "../components/FormField";
 import { site, timezones, defaultTimezone } from "../lib/siteConfig";
+import { verticals } from "../lib/pricing";
 import { submitDemoRequest } from "../utils/api";
 
 const companySizes = ["1-10", "11-50", "51-200", "201-500", "500+"];
@@ -29,6 +30,7 @@ const trustBadges = [
 
 export default function RequestDemo() {
   const [status, setStatus] = useState<Status>("idle");
+  const [selectedVerticalId, setSelectedVerticalId] = useState<string>("construction");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,7 +46,7 @@ export default function RequestDemo() {
         email: String(fd.get("email") ?? ""),
         phone: String(fd.get("phone") ?? ""),
         subject: "Product Demo Request",
-        vertical: "construction",
+        vertical: selectedVerticalId,
         message: `Preferred time: ${String(fd.get("preferredTime") ?? "Not specified")}. Company size: ${String(fd.get("companySize") ?? "Not specified")}. Timezone: ${String(fd.get("timezone") ?? "IST")}. ${String(fd.get("message") ?? "")}`.trim(),
         honeypot: "",
       });
@@ -103,6 +105,22 @@ export default function RequestDemo() {
             </FieldWrap>
             <FieldWrap label="Company Name" name="company" required>
               <TextInput id="company" name="company" required />
+            </FieldWrap>
+          </motion.div>
+          <motion.div variants={rowVariants}>
+            <FieldWrap label="ERP Vertical" name="vertical">
+              <Select
+                id="vertical"
+                name="vertical"
+                value={selectedVerticalId}
+                onChange={(e) => setSelectedVerticalId(e.target.value)}
+              >
+                {verticals.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
+                  </option>
+                ))}
+              </Select>
             </FieldWrap>
           </motion.div>
           <motion.div variants={rowVariants} className="grid gap-5 sm:grid-cols-2">

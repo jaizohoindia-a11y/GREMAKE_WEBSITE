@@ -15,11 +15,11 @@ export default function About() {
           {"Built by builders,\nfor builders."}
         </RevealText>
         <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-ink/60">
-          Gremake started with a simple frustration: construction teams were
-          running on ten different apps and one shared spreadsheet. We built
-          the ERP we wished existed — one platform connecting sites, finance,
-          procurement, HR, and the CEO's dashboard, in real time, on any
-          device.
+          Gremake started with a simple frustration: execution-focused teams
+          across construction and manufacturing were running on ten different
+          apps and one shared spreadsheet. We built the ERP we wished existed —
+          one platform connecting sites, plants, finance, procurement, HR, and
+          the CEO&apos;s dashboard, in real time, on any device.
         </p>
       </div>
     </section>

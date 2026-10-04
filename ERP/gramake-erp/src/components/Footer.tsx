@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-4">
           <div>
             <Link to="/" aria-label="Gremake home" className="inline-flex items-center gap-2">
-              <img src="/logo.png" alt="Gremake logo" className="h-7 w-auto" />
+              <img src="/gremake-logo.svg" alt="Gremake logo" className="h-7 w-auto md:h-8" />
               <span className="sr-only">Gremake</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-paper/60">

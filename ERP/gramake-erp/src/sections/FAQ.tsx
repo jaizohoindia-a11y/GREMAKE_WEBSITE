@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Which industries does Gremake support?",
-    a: "Currently the Construction ERP is live. Manufacturing and Services verticals are launching soon.",
+    a: "Gremake is a multi-vertical ERP platform. Construction ERP is live today. Manufacturing ERP, Engineering / Job Work ERP, and Auto Components / Industrial Suppliers ERP are coming soon on the same platform.",
   },
   {
     q: "Can I control who sees what?",

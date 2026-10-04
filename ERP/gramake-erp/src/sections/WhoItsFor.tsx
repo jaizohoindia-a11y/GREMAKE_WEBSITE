@@ -7,20 +7,20 @@ const audiences = [
     desc: "From small builders to large developers — every size, one system.",
   },
   {
-    title: "Developers & Contractors",
-    desc: "Real estate developers, infrastructure firms, and civil contractors.",
+    title: "Manufacturing & Engineering Units",
+    desc: "Job work shops, fabrication units, and discrete manufacturers planning their ERP rollout.",
   },
   {
-    title: "Project & Site Teams",
-    desc: "Project managers, site engineers, and quantity surveyors in the field.",
+    title: "Auto Component Makers & Industrial Suppliers",
+    desc: "Component manufacturers, OEM suppliers, and B2B distributors.",
   },
   {
-    title: "Finance & HR",
-    desc: "Finance managers, accountants, and HR teams running the back office.",
+    title: "Project, Plant & Site Teams",
+    desc: "Project managers, site engineers, production planners, and supervisors on the ground.",
   },
   {
-    title: "Business Owners & CEOs",
-    desc: "Live data on the business, from any device, anywhere.",
+    title: "Finance, HR & Leadership",
+    desc: "Finance managers, accountants, HR teams, business owners and CEOs who need one source of truth.",
   },
 ];
 

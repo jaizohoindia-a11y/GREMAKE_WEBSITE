@@ -109,8 +109,9 @@ export default function Features() {
           Every department, one platform
         </RevealText>
         <p className="mx-auto mt-4 max-w-xl text-center text-sm text-ink/50">
-          All 12 modules below are fully live for construction companies today.
-          Manufacturing &amp; Services verticals are coming soon.
+          All 14 core modules below are fully live for Construction ERP today.
+          Manufacturing, Engineering / Job Work, and Auto Components /
+          Industrial Suppliers ERP will build on the same backbone.
         </p>
 
         <motion.div
