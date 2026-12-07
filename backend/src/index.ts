@@ -16,11 +16,16 @@ initLaunchState().catch((err) =>
 
 const app = express();
 const PORT = process.env.PORT || 4000;
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'http://localhost:5173';
+// Comma-separated list. gremake.com and www.gremake.com are always allowed so both live hostnames work.
+const ALLOWED_ORIGINS = Array.from(new Set([
+  ...(process.env.ALLOWED_ORIGIN || 'http://localhost:5173').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean),
+  'https://gremake.com',
+  'https://www.gremake.com',
+]));
 
 app.use(helmet());
 app.use(cors({
-  origin: ALLOWED_ORIGIN,
+  origin: ALLOWED_ORIGINS,
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));

@@ -15,10 +15,11 @@ export const site = {
   // TODO: replace with the real LinkedIn company page
   linkedin: "https://linkedin.com/company/gremake",
 
-  // API base URL for the Gremake enquiry backend
-  // Set VITE_API_URL in .env.local for local development
-  // Set VITE_API_URL in Render dashboard for production
-  apiBaseUrl: (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:4000",
+  // API base URL for the Gremake website backend (launch status, enquiries, pricing bookings).
+  // VITE_API_URL overrides it. Without it, production builds use the live Render API
+  // (never localhost — a visitor's browser cannot reach that), dev builds use localhost:4000.
+  apiBaseUrl: ((import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, "") ||
+    (import.meta.env.PROD ? "https://gremake-website-api.onrender.com" : "http://localhost:4000")),
 } as const;
 
 export const timezones = [

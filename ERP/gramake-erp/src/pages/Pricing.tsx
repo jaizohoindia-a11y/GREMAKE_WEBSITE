@@ -11,6 +11,7 @@ import {
   annualCareIncludes, gstConfig, getTierForUsers, verticals,
 } from "../lib/pricing";
 import type { OptionalService, VerticalConfig } from "../lib/pricing";
+import { site } from "../lib/siteConfig";
 
 // ── Vertical selector tabs ────────────────────────────────────────────────────
 // Derive slug/id relationships from canonical verticals to avoid duplication
@@ -179,7 +180,7 @@ function BookModal({ config, onClose }: {
     setErrMsg("");
     const implId = implementationOptions.find(o => o.name === config.implName)?.id ?? "standard";
     try {
-      const res = await fetch((import.meta.env.VITE_API_URL ?? "http://localhost:4000") + "/api/pricing-bookings", {
+      const res = await fetch(`${site.apiBaseUrl}/api/pricing-bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
